@@ -51,5 +51,12 @@
   },
   "auto_install_extensions": {
     "hackatime": true
+  },
+  "language_servers": {
+    "jdtls": {
+      "env": {
+        "JAVA_HOME": "/home/brendenaustin-lynch/.local/jdks/jdk-25.0.5.1+2"
+      }
+    }
   }
 }

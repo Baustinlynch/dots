@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [audio]
 enable_overdrive = true
@@ -21,6 +21,9 @@ sync_all_monitors = true
 
 [calendar]
 enabled = true
+
+[control_center.calendar]
+show_events_card = false
 
 [desktop_widgets]
 schema_version = 2
