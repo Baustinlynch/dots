@@ -7,10 +7,10 @@ if command -q terminal-wakatime
     terminal-wakatime init fish | source
 end
 
-# runs hyfetch at the start of interactive shells
+# hyfetch is the shell greeting
 # (hyfetch needs a fetch backend; fastfetch is the one Fedora packages)
-if status is-interactive; and command -q fastfetch
-    hyfetch
+function fish_greeting
+    if command -q fastfetch
+        hyfetch
+    end
 end
-
-set -g fish_greeting

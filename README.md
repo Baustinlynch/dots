@@ -33,7 +33,18 @@ A package-by-package install checklist for a fresh machine lives in
 
 The easiest way to recreate this setup on Fedora is to follow the **[Fedora Setup Guide](FEDORA_SETUP.md)**.
 
-First install the desktop packages (see the [Fedora Setup Guide](FEDORA_SETUP.md)),
+Or run the bundled installer, which enables the repos, installs the packages
+and links the configs below in one pass:
+
+```bash
+git clone https://github.com/Baustinlynch/dots ~/dots
+~/dots/install-mango-noctalia.sh
+```
+
+It accepts `--no-apps`, `--with-dev`, `--skip-packages`, `--dry-run`,
+`--profile desktop` and other flags; see `--help`.
+
+To do it manually, install the desktop packages (see the [Fedora Setup Guide](FEDORA_SETUP.md)),
 then symlink the configs (live configs link into the repo — edits apply instantly):
 
 ```bash
