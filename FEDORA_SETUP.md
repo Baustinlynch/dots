@@ -37,6 +37,10 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 
 ## Step 2: Install Core Packages
 
+> **[APPS.md](APPS.md)** is the concise checklist of every application the
+> dots reference (with package names and sources). The list below is the wider
+> rebuild set; either works — APPS.md is the one kept in sync with the configs.
+
 ### From Official Fedora Repos
 
 ```bash

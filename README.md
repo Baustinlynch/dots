@@ -24,6 +24,9 @@ This repository contains configuration files for:
 > `dotfiles/waybar`, `dotfiles/fuzzel`, `dotfiles/mako`, and `dotfiles/waypaper`
 > are kept only for reference.
 
+A package-by-package install checklist for a fresh machine lives in
+**[APPS.md](APPS.md)** (Fedora, COPR, Flatpak and manual installs).
+
 ## Installation
 
 ### Fedora (recommended)
