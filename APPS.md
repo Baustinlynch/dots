@@ -77,7 +77,7 @@ flatpak install flathub dev.zed.Zed
 | Zen Browser | `zen-browser` (COPR) / `org.mozilla.zen-browser` (Flatpak) | `Super+B`, `dotfiles/mimeapps.list` |
 | Obsidian | `md.obsidian.Obsidian` (Flatpak) | `dotfiles/obsidian/*`, `Super+O` |
 | hyfetch | `hyfetch` + `macchina` (backend set in `hyfetch.json`) | `config.fish` greeting |
-| qalculate | `qalculate-gtk` | `XF86Calculator` bind runs `qcalc` |
+| qalculate | `qalculate-gtk` | `XF86Calculator` bind runs `qalculate-gtk` |
 | Orca screen reader | `orca` | `Super+Alt+S` |
 | Raspberry Pi Imager | `rpi-imager` | `dotfiles/fish/functions/rpi-imager.fish` |
 | ddcutil | `ddcutil` | optional DDC/CI brightness binds in `machines/desktop.conf` |
