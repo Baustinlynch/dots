@@ -37,11 +37,11 @@ widget_order = [ "desktop-widget-0000000000000004" ]
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 130.1953125
     box_width = 572.833984375
-    cx = 960.0
-    cy = 668.31640625
+    cx = 853.5
+    cy = 660.2718505859375
     output = "eDP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1067.0
+    placement_width = 1707.0
     rotation = 0.0
     type = "audio_visualizer"
 
@@ -89,11 +89,11 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@winit" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 960.0
-    cy = 898.0
+    cx = 853.5
+    cy = 887.19073486328125
     output = "eDP-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
+    placement_height = 1067.0
+    placement_width = 1707.0
     rotation = 0.0
     type = "login_box"
 
@@ -109,6 +109,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@winit" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -137,6 +138,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@winit" ]
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -196,7 +198,7 @@ time_format = "{:%H:%M:%S}"
     [shell.screenshot]
     annotate = true
     copy_on_close = true
-    directory = "/home/brendenaustin-lynch/Pictures/Screenshots"
+    directory = "/home/brenden/Pictures/Screenshots"
     format = "webp"
 
 [theme]
@@ -211,17 +213,17 @@ wallpaper_scheme = "dysfunctional"
     community_ids = [ "zed" ]
 
 [wallpaper]
-directory = "/home/brendenaustin-lynch/Pictures/Background"
+directory = "/home/brenden/Pictures/Background"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/brendenaustin-lynch/Pictures/Background/October 2026.png"
+    path = "/home/brenden/Pictures/Background/October 2026.png"
 
     [wallpaper.last]
-    path = "/home/brendenaustin-lynch/Pictures/Background/October 2026.png"
+    path = "/home/brenden/Pictures/Background/October 2026.png"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/brendenaustin-lynch/Pictures/Background/October 2026.png"
+    path = "/home/brenden/Pictures/Background/October 2026.png"
 
 [widget.btn]
 type = "ezequiel/mango_layouts:btn"
