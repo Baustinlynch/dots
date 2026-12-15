@@ -1,0 +1,6 @@
+# Alacritty laptop-mac overlay — selected by the machine.toml symlink
+# ln -s machines/laptop-mac.toml machine.toml   (from dotfiles/alacritty/)
+# Smaller font for the high-DPI 2560x1600 panel at 1.5x scale.
+
+[font]
+size = 9.0
