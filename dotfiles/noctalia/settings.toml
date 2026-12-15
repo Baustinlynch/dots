@@ -13,7 +13,7 @@ enabled = true
 center = [ "clock", "date", "now-playing" ]
 end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "battery", "control-center", "session" ]
 scale = 1.2
-start = [ "launcher", "wallpaper", "workspaces", "widget", "btn" ]
+start = [ "launcher", "wallpaper", "workspaces", "kbdlight", "widget", "btn" ]
 thickness = 40
 
 [bluetooth]
@@ -168,7 +168,8 @@ enabled = [
     "notoxus/media-island",
     "brendenaustin-lynch/zen-browser-screen-time",
     "prponkshe/mango-displays",
-    "ezequiel/mango_layouts"
+    "ezequiel/mango_layouts",
+    "brenden/kbdlight"
 ]
 
     [[plugins.source]]
@@ -232,6 +233,9 @@ transition_on_startup = true
 
 [widget.btn]
 type = "ezequiel/mango_layouts:btn"
+
+[widget.kbdlight]
+type = "brenden/kbdlight:widget"
 
 [widget.now-playing]
 type = "notoxus/media-island:now-playing"

@@ -386,6 +386,37 @@ link_path "$DOTS_DIR/dotfiles/noctalia/machines/$PROFILE.toml" \
 link_path "$DOTS_DIR/dotfiles/noctalia/settings.toml" \
           "$HOME/.local/state/noctalia/settings.toml"
 
+# kbdlight: MacBook keyboard-backlight animations. Laptop profile on Apple
+# hardware only — the desktop has no smc::kbd_backlight LED to drive. The app
+# source lives in its own repo (Baustinlynch/kbdlight); dots tracks only its
+# settings (dotfiles/kbdlight/config.json, installed above as a dir symlink).
+if [[ "$PROFILE" == "laptop" && -e /sys/class/leds/smc::kbd_backlight/brightness ]]; then
+  link_path "$DOTS_DIR/dotfiles/kbdlight" "$HOME/.config/kbdlight"
+  log "Installing kbdlight (https://github.com/Baustinlynch/kbdlight)"
+  KBDLIGHT_DIR="$HOME/kbdlight"
+  if [[ -d "$KBDLIGHT_DIR/.git" ]]; then
+    if (( DRY_RUN )); then
+      printf '  [dry-run] git -C %s pull --ff-only\n' "$KBDLIGHT_DIR"
+    elif ! git -C "$KBDLIGHT_DIR" pull --ff-only; then
+      warn "Could not fast-forward $KBDLIGHT_DIR; continuing with the current checkout."
+    fi
+  elif [[ -e "$KBDLIGHT_DIR" ]]; then
+    warn "$KBDLIGHT_DIR exists and is not a git clone; skipping kbdlight install."
+  else
+    run git clone https://github.com/Baustinlynch/kbdlight.git "$KBDLIGHT_DIR"
+  fi
+  if [[ -x "$KBDLIGHT_DIR/install.sh" ]]; then
+    if (( DRY_RUN )); then
+      printf '  [dry-run] %s/install.sh\n' "$KBDLIGHT_DIR"
+    else
+      bash "$KBDLIGHT_DIR/install.sh" \
+        || warn "kbdlight install failed; re-run $KBDLIGHT_DIR/install.sh to retry."
+    fi
+  fi
+elif [[ "$PROFILE" == "laptop" ]]; then
+  log "Skipping kbdlight (no smc::kbd_backlight LED on this machine)"
+fi
+
 # Portal routing is a plain copy, per the repo (not a symlink).
 copy_path "$DOTS_DIR/dotfiles/mango/mango-portals.conf" \
           "$HOME/.config/xdg-desktop-portal/mango-portals.conf"
@@ -437,5 +468,9 @@ Notes:
     (--with-dev adds Zed; Obsidian is part of the app set).
   - Super+B spawns "zen-browser" and the calculator key spawns
     "qalculate-gtk"; both come from PATH now, so the config is portable.
+  - On the laptop/MacBook profile the installer also clones
+    Baustinlynch/kbdlight to ~/kbdlight and installs it (app, service,
+    Noctalia widget/panel, udev rules); its settings are symlinked from
+    dotfiles/kbdlight/. Check with: ~/.local/bin/kbdlight --status
 
 EOF

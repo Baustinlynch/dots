@@ -126,6 +126,12 @@ mkdir -p ~/.local/state/noctalia
 ln -s ~/dots/dotfiles/noctalia/settings.toml ~/.local/state/noctalia/settings.toml
 # Noctalia keeps its settings in ~/.config/noctalia/ (created on first run)
 
+# kbdlight (MacBook/laptop profile only — needs the smc::kbd_backlight LED;
+# skip on the desktop). Settings via the symlink; the app lives in its own repo:
+ln -s ~/dots/dotfiles/kbdlight ~/.config/kbdlight
+git clone https://github.com/Baustinlynch/kbdlight ~/kbdlight
+~/kbdlight/install.sh   # app + service + Noctalia plugin; prints sudo udev commands if needed
+
 # Alacritty (terminal)
 mkdir -p ~/.config/alacritty
 cp dotfiles/alacritty/alacritty.toml ~/.config/alacritty/alacritty.toml
@@ -171,6 +177,9 @@ managed as a systemd user unit — see the
 [Noctalia systemd service docs](https://docs.noctalia.dev/noctalia/compositor-settings/systemd-service/).
 Noctalia also handles wallpaper, notifications, the bar, the launcher, and the
 lock screen itself, so no waybar/waypaper/awww/mako services are required.
+On the MacBook/laptop profile, `kbdlight/install.sh` also installs and enables
+`kbdlight.service` (keyboard-backlight animations, incl. the Noctalia widget
+and F5/F6 ceiling keys); verify with `~/.local/bin/kbdlight --status`.
 
 ## Step 5: Network Configuration
 

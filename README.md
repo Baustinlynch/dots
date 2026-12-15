@@ -9,6 +9,7 @@ This repository contains configuration files for:
 ### Core Desktop
 - **Mango** — Lightweight tag-based Wayland compositor (replaced Niri on 2026-11-12)
 - **Noctalia** — Desktop shell: bar, launcher, notifications, wallpaper, lock screen, control center
+- **kbdlight** — MacBook keyboard-backlight animations (own repo: [Baustinlynch/kbdlight](https://github.com/Baustinlynch/kbdlight)): GTK app, systemd service, Noctalia widget/panel. Laptop/MacBook profile only; this repo tracks only its settings (`dotfiles/kbdlight/`)
 - **Zed** — Code editor settings
 - **Obsidian** — Notes application settings
 - **btop** — Process monitor
@@ -58,6 +59,9 @@ ln -s ~/dots/dotfiles/zed       ~/.config/zed
 ln -s ~/dots/dotfiles/obsidian  ~/.config/obsidian
 ln -s ~/dots/dotfiles/mango     ~/.config/mango
 ln -s ~/dots/dotfiles/fish      ~/.config/fish
+# kbdlight settings (MacBook/laptop profile only; the app itself is cloned
+# separately — see below)
+ln -s ~/dots/dotfiles/kbdlight  ~/.config/kbdlight
 
 # Symlink single files
 ln -s ~/dots/dotfiles/hyfetch.json  ~/.config/hyfetch.json
@@ -74,6 +78,12 @@ ln -s machines/laptop.toml  ~/dots/dotfiles/alacritty/machine.toml
 # Noctalia machine profile
 mkdir -p ~/.config/noctalia
 ln -s ~/dots/dotfiles/noctalia/machines/laptop.toml ~/.config/noctalia/config.toml
+
+# kbdlight app (MacBook/laptop profile only — needs smc::kbd_backlight).
+# Installs the app, user service, Noctalia plugin and udev rules; settings
+# come from the dotfiles/kbdlight symlink above.
+git clone https://github.com/Baustinlynch/kbdlight.git ~/kbdlight
+~/kbdlight/install.sh
 
 # Archived niri config (deprecated, kept for reference)
 # dotfiles/niri/*.kdl

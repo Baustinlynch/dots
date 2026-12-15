@@ -64,6 +64,7 @@ flatpak install flathub dev.zed.Zed
 |-----|---------|---------------|
 | Mango | `mangowm` (Terra) | `dotfiles/mango/*` |
 | Noctalia | `noctalia` (+ `noctalia-greeter` optional) | `dotfiles/noctalia/*`, `exec_once=noctalia`, every IPC bind |
+| kbdlight | `git clone Baustinlynch/kbdlight` → `~/kbdlight`, then `./install.sh` | `dotfiles/kbdlight/config.json`, Noctalia `[widget.kbdlight]` — MacBook/laptop profile only (`smc::kbd_backlight`) |
 | Alacritty | `alacritty` | `dotfiles/alacritty/*`, `Super+Return` |
 | Fish | `fish` | `dotfiles/fish/*`, Alacritty's shell |
 | btop | `btop` | `dotfiles/btop/*` |

@@ -8,6 +8,7 @@ Guidance for AI agents working in this dotfiles repo.
 - `dotfiles/mango/` — compositor config (`config.conf`, `keybind.conf`) + `mango-portals.conf`
 - `dotfiles/noctalia/` — `shared.toml` + `machines/*.toml` overlays + `settings.toml` (GUI-managed settings, symlinked live at `~/.local/state/noctalia/settings.toml`; wins over the TOML overlays)
 - `dotfiles/fish/` — shell config (`config.fish`, `conf.d/`, `completions/`); `fish_variables` is gitignored machine state
+- `dotfiles/kbdlight/` — kbdlight settings only (`config.json`), MacBook/laptop profile only; the app source lives in [Baustinlynch/kbdlight](https://github.com/Baustinlynch/kbdlight) and `install-mango-noctalia.sh` clones it to `~/kbdlight` and runs its `install.sh`
 - `dotfiles/niri/` — **archived**, do not edit or "modernize" (see `DEPRECATED.md`)
 - `dotfiles/waybar|fuzzel|mako|waypaper/` — legacy reference only; replaced by Noctalia shell
 - `FEDORA_SETUP.md` — full machine rebuild guide
@@ -29,7 +30,8 @@ gitignored symlinks; `~/.config/noctalia/config.toml` is a symlink):
 ## Live configs are symlinks into this repo
 
 `~/.config/{alacritty,btop,zed,obsidian,mango,fish}` are **directory symlinks** to
-`dotfiles/<app>`, and `~/.config/{hyfetch.json,mimeapps.list}` are file symlinks.
+`dotfiles/<app>` (plus `~/.config/kbdlight` → `dotfiles/kbdlight`, linked only
+on the laptop/MacBook profile / when `smc::kbd_backlight` exists), and `~/.config/{hyfetch.json,mimeapps.list}` are file symlinks.
 `~/.local/state/noctalia/settings.toml` is also a file symlink into the repo
 (`dotfiles/noctalia/settings.toml` — the Settings GUI writes it and it wins over
 the overlay TOMLs).
