@@ -1,5 +1,8 @@
 config_version = 20
 
+[accessibility]
+ui_scale = 1.0
+
 [audio]
 enable_overdrive = true
 
@@ -9,7 +12,9 @@ enabled = true
 [bar.default]
 center = [ "clock", "date", "now-playing" ]
 end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "battery", "control-center", "session" ]
+scale = 1.2
 start = [ "launcher", "wallpaper", "workspaces", "widget", "btn" ]
+thickness = 40
 
 [bluetooth]
 connect_when_enabled = true
@@ -37,11 +42,11 @@ widget_order = [ "desktop-widget-0000000000000004" ]
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 130.1953125
     box_width = 572.833984375
-    cx = 853.5
-    cy = 660.2718505859375
+    cx = 914.5
+    cy = 707.30157470703125
     output = "eDP-1"
-    placement_height = 1067.0
-    placement_width = 1707.0
+    placement_height = 1143.0
+    placement_width = 1829.0
     rotation = 0.0
     type = "audio_visualizer"
 
@@ -89,11 +94,11 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@winit" ]
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 853.5
-    cy = 887.19073486328125
+    cx = 914.5
+    cy = 950.3834228515625
     output = "eDP-1"
-    placement_height = 1067.0
-    placement_width = 1707.0
+    placement_height = 1143.0
+    placement_width = 1829.0
     rotation = 0.0
     type = "login_box"
 
