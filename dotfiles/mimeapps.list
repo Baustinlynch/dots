@@ -1,14 +1,15 @@
 [Default Applications]
-x-scheme-handler/http=userapp-Zen-78W5Z3.desktop
-x-scheme-handler/https=userapp-Zen-78W5Z3.desktop
-x-scheme-handler/chrome=userapp-Zen-78W5Z3.desktop
-text/html=userapp-Zen-78W5Z3.desktop
-application/x-extension-htm=userapp-Zen-78W5Z3.desktop
-application/x-extension-html=userapp-Zen-78W5Z3.desktop
-application/x-extension-shtml=userapp-Zen-78W5Z3.desktop
-application/xhtml+xml=userapp-Zen-78W5Z3.desktop
-application/x-extension-xhtml=userapp-Zen-78W5Z3.desktop
-application/x-extension-xht=userapp-Zen-78W5Z3.desktop
+x-scheme-handler/slack=dev.slick.Slick.desktop
+x-scheme-handler/http=zen-browser.desktop
+x-scheme-handler/https=zen-browser.desktop
+x-scheme-handler/chrome=zen-browser.desktop
+text/html=zen-browser.desktop
+application/x-extension-htm=zen-browser.desktop
+application/x-extension-html=zen-browser.desktop
+application/x-extension-shtml=zen-browser.desktop
+application/xhtml+xml=zen-browser.desktop
+application/x-extension-xhtml=zen-browser.desktop
+application/x-extension-xht=zen-browser.desktop
 x-scheme-handler/adskidmgr=adskidmgr-opener.desktop
 x-scheme-handler/affinity=affinity-url-handler.desktop
 application/af=Affinity.desktop
@@ -24,9 +25,10 @@ x-scheme-handler/lunarclient=lunarclient.desktop
 x-scheme-handler/discord-671636579701358592=lunarclient.desktop
 
 [Added Associations]
-x-scheme-handler/http=userapp-Zen-78W5Z3.desktop;userapp-Zen-OKCQY3.desktop;zen-browser.desktop;app.zen_browser.zen.desktop;
-x-scheme-handler/https=userapp-Zen-78W5Z3.desktop;userapp-Zen-OKCQY3.desktop;zen-browser.desktop;app.zen_browser.zen.desktop;
-x-scheme-handler/chrome=userapp-Zen-78W5Z3.desktop;userapp-Zen-OKCQY3.desktop;zen-browser.desktop;app.zen_browser.zen.desktop;
+x-scheme-handler/slack=dev.slick.Slick.desktop;
+x-scheme-handler/http=zen-browser.desktop;userapp-Zen-78W5Z3.desktop;userapp-Zen-OKCQY3.desktop;app.zen_browser.zen.desktop;
+x-scheme-handler/https=zen-browser.desktop;userapp-Zen-78W5Z3.desktop;userapp-Zen-OKCQY3.desktop;app.zen_browser.zen.desktop;
+x-scheme-handler/chrome=zen-browser.desktop;userapp-Zen-78W5Z3.desktop;userapp-Zen-OKCQY3.desktop;app.zen_browser.zen.desktop;
 text/html=app.zen_browser.zen.desktop;userapp-Zen-OKCQY3.desktop;zen-browser.desktop;userapp-Zen-78W5Z3.desktop;
 application/x-extension-htm=app.zen_browser.zen.desktop;userapp-Zen-OKCQY3.desktop;zen-browser.desktop;userapp-Zen-78W5Z3.desktop;
 application/x-extension-html=app.zen_browser.zen.desktop;userapp-Zen-OKCQY3.desktop;zen-browser.desktop;userapp-Zen-78W5Z3.desktop;
