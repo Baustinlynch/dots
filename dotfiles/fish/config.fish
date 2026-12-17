@@ -14,3 +14,4 @@ function fish_greeting
         hyfetch
     end
 end
+fish_add_path $HOME/.local/bin
