@@ -59,6 +59,9 @@ ln -s ~/dots/dotfiles/zed       ~/.config/zed
 ln -s ~/dots/dotfiles/obsidian  ~/.config/obsidian
 ln -s ~/dots/dotfiles/mango     ~/.config/mango
 ln -s ~/dots/dotfiles/fish      ~/.config/fish
+ln -s ~/dots/dotfiles/gtk-3.0   ~/.config/gtk-3.0
+ln -s ~/dots/dotfiles/systemd   ~/.config/systemd
+ln -s ~/dots/dotfiles/nwg-displays ~/.config/nwg-displays
 # kbdlight settings (MacBook/laptop profile only; the app itself is cloned
 # separately — see below)
 ln -s ~/dots/dotfiles/kbdlight  ~/.config/kbdlight
@@ -86,7 +89,7 @@ git clone https://github.com/Baustinlynch/kbdlight.git ~/kbdlight
 ~/kbdlight/install.sh
 
 # Archived niri config (deprecated, kept for reference)
-# dotfiles/niri/*.kdl
+ln -s ~/dots/dotfiles/niri ~/.config/niri
 
 # Desktop entry is installed system-wide by the Slick package
 # (dotfiles/applications/ is reference only)
@@ -118,8 +121,8 @@ Per-machine settings live in `machines/` overlays selected by a symlink:
 
 Laptop = single display, scroller everywhere, trackpad,
 brightness keys, font 10.5
-Desktop = 1440p 4:3 OLED + 1080p ultrawide: scroller on the ultrawide (main),
-tile on the 1440p, no trackpad/brightness, font 13. To switch a machine's
+Desktop = 1440p + 1080p displays: tiling on both monitors, no trackpad
+(DDC/CI brightness keys), font 13. To switch a machine's
 profile, point its `machine.*` symlink at the other overlay.
 ```
 
@@ -162,9 +165,12 @@ layout replaces scrollable columns:
 ### Noctalia
 
 Noctalia's settings GUI (`Super + Shift + ,`) manages the bar widgets, wallpaper,
-notifications, and theming without editing config files. TOML settings live at
-`~/.config/noctalia/settings.toml` (a full annotated example is available in the
-[documentation](https://docs.noctalia.dev/noctalia/configuration/)).
+notifications, and theming without editing config files. GUI-managed TOML lives
+at `~/.local/state/noctalia/settings.toml`, symlinked into this repo as
+`dotfiles/noctalia/settings.toml`; it wins over the compositor/overlay config at
+`~/.config/noctalia/config.toml` (a symlink to `dotfiles/noctalia/machines/<machine>.toml`).
+A full annotated example is available in the
+[documentation](https://docs.noctalia.dev/noctalia/configuration/).
 
 ## Reference
 

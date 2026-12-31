@@ -21,21 +21,27 @@ gitignored symlinks; `~/.config/noctalia/config.toml` is a symlink):
 
 - Mango: `config.conf` sources `~/.config/mango/machine.conf`
   (`machines/laptop.conf` = trackpad + brightness keys + scroller-everywhere;
-  `machines/desktop.conf` = scroller on ultrawide, tile on 1440p via
-  `monitor_name:` tag rules — names are TODO placeholders until run on the desktop)
+  `machines/desktop.conf` = tile on both monitors + DDC/CI brightness keys)
 - Noctalia: `machines/laptop.toml` / `desktop.toml` each include `shared.toml`
 - Alacritty: `alacritty.toml` imports `machine.toml` (font size per machine)
 - Validate: `mango -c ~/.config/mango/config.conf -p`, `noctalia config validate`
 
 ## Live configs are symlinks into this repo
 
-`~/.config/{alacritty,btop,zed,obsidian,mango,fish}` are **directory symlinks** to
-`dotfiles/<app>` (plus `~/.config/kbdlight` → `dotfiles/kbdlight`, linked only
-on the laptop/MacBook profile / when `smc::kbd_backlight` exists), and `~/.config/{hyfetch.json,mimeapps.list}` are file symlinks.
+`~/.config/{alacritty,btop,zed,obsidian,mango,fish,gtk-3.0,systemd,niri,nwg-displays}`
+are **directory symlinks** to `dotfiles/<app>` (plus `~/.config/kbdlight` →
+`dotfiles/kbdlight`, linked only on the laptop/MacBook profile / when
+`smc::kbd_backlight` exists), and `~/.config/{hyfetch.json,mimeapps.list}` are
+file symlinks.
 `~/.local/state/noctalia/settings.toml` is also a file symlink into the repo
 (`dotfiles/noctalia/settings.toml` — the Settings GUI writes it and it wins over
 the overlay TOMLs).
 Editing `dotfiles/<app>/...` edits the live config directly — no copy step.
+
+Untracked-by-design (runtime state, never symlinked): `dconf`, `mozilla`,
+`pulse`, `evolution`, `ibus`, `goa-1.0`, `nautilus`, `net.imput.helium`,
+`menus`, `opencode` (holds `node_modules/` + `service.json`).
+`~/.config/noctalia` stays a real directory; only its `config.toml` is a link.
 
 Caveats:
 - **Directory** symlinks survive apps that save atomically (write temp file +
@@ -57,7 +63,8 @@ Caveats:
   (https://docs.noctalia.dev/noctalia/compositor-settings/mango/):
   `layer_animations=0`, `blur_layer=0`, `layer_shadows=0` — mango's compositor
   layer effects conflict with Noctalia's own surface effects
-- Default layout is `scroller` via `tag_rule=id:*,layout_name:scroller`
+- Default layout: `tile` on the desktop via `tag_rule=id:*,layout_name:tile`
+  in `machines/desktop.conf`; `machines/laptop.conf` overrides to `scroller`
   (chosen to match niri's scrollable columns, which this setup replaced)
 - `quit` has no confirmation dialog
 

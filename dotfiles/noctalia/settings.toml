@@ -1,8 +1,5 @@
 config_version = 20
 
-[accessibility]
-ui_scale = 1.0
-
 [audio]
 enable_overdrive = true
 
@@ -11,10 +8,19 @@ enabled = true
 
 [bar.default]
 center = [ "clock", "date", "now-playing" ]
-end = [ "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "battery", "control-center", "session" ]
-scale = 1.2
-start = [ "launcher", "wallpaper", "workspaces", "kbdlight", "widget", "btn" ]
-thickness = 40
+end = [
+    "brightness",
+    "tray",
+    "notifications",
+    "clipboard",
+    "network",
+    "bluetooth",
+    "volume",
+    "battery",
+    "control-center",
+    "session"
+]
+start = [ "launcher", "wallpaper", "workspaces", "widget", "btn", "bar" ]
 
 [bluetooth]
 connect_when_enabled = true
@@ -27,8 +33,20 @@ sync_all_monitors = true
 [calendar]
 enabled = true
 
-[control_center.calendar]
-show_events_card = false
+[[control_center.shortcuts]]
+type = "caffeine"
+
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[[control_center.shortcuts]]
+type = "notification"
+
+[[control_center.shortcuts]]
+type = "power_profile"
+
+[[control_center.shortcuts]]
+type = "screen_time"
 
 [desktop_widgets]
 schema_version = 2
@@ -42,11 +60,11 @@ widget_order = [ "desktop-widget-0000000000000004" ]
     [desktop_widgets.widget.desktop-widget-0000000000000004]
     box_height = 130.1953125
     box_width = 572.833984375
-    cx = 914.5
-    cy = 707.30157470703125
-    output = "eDP-1"
-    placement_height = 1143.0
-    placement_width = 1829.0
+    cx = 1280.0
+    cy = 891.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "audio_visualizer"
 
@@ -84,25 +102,25 @@ address = "Edinburgh, Scotland, United Kingdom"
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@winit" ]
+widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@WL-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 914.5
-    cy = 950.3834228515625
-    output = "eDP-1"
-    placement_height = 1143.0
-    placement_width = 1829.0
+    cx = 1280.0
+    cy = 1197.3336181640625
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -120,18 +138,47 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@winit" ]
         show_unlock_hint = true
         show_weather = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@winit"]
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 196.0
     box_width = 810.0
-    cx = 640.0
-    cy = 618.0
-    output = "winit"
-    placement_height = 800.0
-    placement_width = 1280.0
+    cx = 960.0
+    cy = 943.5
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@winit".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 628.0
+    cy = 895.13671875
+    output = "WL-1"
+    placement_height = 1030.0
+    placement_width = 1256.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -163,13 +210,12 @@ title_limit = 40
 
 [plugins]
 enabled = [
-    "turja-roy/todoist",
-    "notfinaldev/spotify",
-    "notoxus/media-island",
     "brendenaustin-lynch/zen-browser-screen-time",
-    "prponkshe/mango-displays",
+    "notoxus/media-island",
+    "turja-roy/todoist",
     "ezequiel/mango_layouts",
-    "brenden/kbdlight"
+    "prponkshe/mango-displays",
+    "notfinaldev/spotify"
 ]
 
     [[plugins.source]]
@@ -215,7 +261,7 @@ source = "builtin"
 wallpaper_scheme = "dysfunctional"
 
     [theme.templates]
-    builtin_ids = [ "niri" ]
+    builtin_ids = [ "mango" ]
     community_ids = [ "zed" ]
 
 [wallpaper]
@@ -228,14 +274,17 @@ transition_on_startup = true
     [wallpaper.last]
     path = "/home/brenden/Pictures/Background/October 2026.png"
 
-    [wallpaper.monitors.eDP-1]
+    [wallpaper.monitors.DP-1]
     path = "/home/brenden/Pictures/Background/October 2026.png"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/brenden/Pictures/Background/October 2026.png"
+
+[widget.bar]
+type = "prponkshe/mango-displays:bar"
 
 [widget.btn]
 type = "ezequiel/mango_layouts:btn"
-
-[widget.kbdlight]
-type = "brenden/kbdlight:widget"
 
 [widget.now-playing]
 type = "notoxus/media-island:now-playing"

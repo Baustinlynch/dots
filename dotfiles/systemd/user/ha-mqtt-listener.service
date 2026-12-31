@@ -1,0 +1,15 @@
+[Unit]
+Description=Home Assistant MQTT power listener for desktop-fedora
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/home/brenden/.local/bin/ha-mqtt-listener.py
+Restart=on-failure
+RestartSec=5
+EnvironmentFile=%h/.config/ha-mqtt.env
+NoNewPrivileges=false
+
+[Install]
+WantedBy=default.target

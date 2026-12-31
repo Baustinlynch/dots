@@ -18,6 +18,7 @@ Thumbs.db
 # Temporary
 *.tmp
 *.bak
+*.bak.*
 
 # User-specific
 .local/
@@ -28,3 +29,8 @@ dotfiles/alacritty/machine.toml
 
 # Fish auto-generated state (universal variables; chmod 600, machine-specific)
 dotfiles/fish/fish_variables
+
+# Generated at runtime (machine-specific monitor layout / Noctalia mango theme)
+dotfiles/mango/monitors.conf
+dotfiles/mango/noctalia.conf
+dotfiles/nwg-displays/config
